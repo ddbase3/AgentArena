@@ -70,3 +70,7 @@ Ein früher gespeicherter unvollständiger Ereignisverlauf kann kein
 nachträgliches Replay liefern. Der normale Spielstand und die Löschfunktion
 bleiben dennoch unverändert. Ein Live-Test des neuen Archivs und der
 Replays mit der produktiven Host-Benutzerzuordnung ist offen.
+
+### Resource type labels
+
+The plugin supplies localized labels for its agent resource types to the existing MissionBay component preset administration. This changes presentation only and adds no personal data, processing, recipients, storage or transfer.
