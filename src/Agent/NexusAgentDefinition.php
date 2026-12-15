@@ -18,12 +18,13 @@
 namespace Base3\AgentArena\Agent;
 
 use Base3\AssistantFoundation\Api\IAgentDefinition;
+use Base3\CoreFoundation\Settings\Base\AbstractFixedSettingsDefinition;
 
 /**
  * Defines NEXUS as a fixed, editable MissionBay agent identity.
  * No settings writes, model calls or bootstrapping side effects are performed.
  */
-final class NexusAgentDefinition implements IAgentDefinition {
+final class NexusAgentDefinition extends AbstractFixedSettingsDefinition implements IAgentDefinition {
 
 	public static function getName(): string {
 		return 'nexusagentdefinition';

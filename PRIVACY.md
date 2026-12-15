@@ -74,3 +74,7 @@ Replays mit der produktiven Host-Benutzerzuordnung ist offen.
 ### Resource type labels
 
 The plugin supplies localized labels for its agent resource types to the existing MissionBay component preset administration. This changes presentation only and adds no personal data, processing, recipients, storage or transfer.
+
+### Verfügbarkeit der festen Agentendefinition
+
+Die Anpassung an `AbstractFixedSettingsDefinition` verwendet die bestehende Projektkomposition für NEXUS. Sie führt keine neuen personenbezogenen Daten, Speicherorte, Empfänger oder Übermittlungen ein und ändert weder die Aktivierung noch die gespeicherten Agenteneinstellungen oder die Spielberechtigungen.

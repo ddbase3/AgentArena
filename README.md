@@ -40,6 +40,8 @@ Unter `docs/nexus-agent-configuration.example.json` liegt eine ausführliche Bei
 
 ### NEXUS aktivieren
 
+Für den aktuellen BASE3-5-Stand erbt `NexusAgentDefinition` von `Base3\CoreFoundation\Settings\Base\AbstractFixedSettingsDefinition`. Der Agent ist damit standardmäßig verfügbar; die finale Projektkomposition kann seine Verfügbarkeit über `fixedSettingsDefinitionOverrides` mit dem Schlüssel `nexusagentdefinition` ändern. Der Default `enabled=false`, die ID `agentarena.opponent` und gespeicherte Einstellungen bleiben unverändert. Die aktualisierten CoreFoundation- und AssistantFoundation-Verträge müssen gemeinsam installiert sein.
+
 1. Bei einem Update von frueheren Arena-Patches das Bereinigungsskript ausfuehren. Es entfernt ausschliesslich nicht mehr verwendete Toolklassen; bei einer Erstinstallation ist es ebenfalls unbedenklich.
 2. MissionBay: **Agent Components** oeffnen, genau ein Komponenten-Preset `arena-agent-tool` mit dem Ressourcentyp `arenaagenttool` erstellen. Aktivieren, Capability `tool` waehlen; keine Docks oder Zusatzkonfiguration.
 3. MissionBay: **Tool Profiles** oeffnen, `arena-agent-tool-profile` als internes, aktiviertes Profil anlegen und **nur das Preset `arena-agent-tool`** aufnehmen. Das eine Preset liefert bereits beide Funktionen. MCP ist nicht erforderlich.

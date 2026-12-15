@@ -19,6 +19,7 @@ namespace Base3\AgentArena\Test\Agent;
 
 use Base3\AgentArena\Agent\NexusAgentDefinition;
 use Base3\AssistantFoundation\Api\IAgentDefinition;
+use Base3\CoreFoundation\Settings\FixedSettingsDefinitionAvailability;
 use PHPUnit\Framework\TestCase;
 
 final class NexusAgentDefinitionTest extends TestCase {
@@ -26,6 +27,7 @@ final class NexusAgentDefinitionTest extends TestCase {
 	public function testPermanentIdentityAndSafeEditableDefaults(): void {
 		$agent = new NexusAgentDefinition();
 		self::assertInstanceOf(IAgentDefinition::class, $agent);
+		self::assertTrue($agent->isAvailableByDefault());
 		self::assertSame('nexusagentdefinition', $agent::getName());
 		self::assertSame('agentarena.opponent', $agent->getId());
 		self::assertSame('NEXUS', $agent->getLabel());
@@ -38,6 +40,20 @@ final class NexusAgentDefinitionTest extends TestCase {
 		self::assertStringContainsString('arena_get_state', $defaults['system_prompt']);
 		self::assertStringContainsString('arena_submit_turn', $defaults['system_prompt']);
 		self::assertStringContainsString('NEXUS', $defaults['system_prompt']);
+	}
+
+	public function testProjectCompositionDoesNotChangeAgentDefaults(): void {
+		$agent = new NexusAgentDefinition();
+		$defaults = $agent->getDefaultSettings();
+		self::assertTrue((new FixedSettingsDefinitionAvailability())->isAvailable($agent));
+		self::assertFalse((new FixedSettingsDefinitionAvailability([
+			'nexusagentdefinition' => false
+		]))->isAvailable($agent));
+		self::assertTrue((new FixedSettingsDefinitionAvailability([
+			'nexusagentdefinition' => true
+		]))->isAvailable($agent));
+		self::assertSame($defaults, $agent->getDefaultSettings());
+		self::assertFalse($defaults['enabled']);
 	}
 
 	public function testDefinitionReturnsStableDefaultsWithoutExternalState(): void {

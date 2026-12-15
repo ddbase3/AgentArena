@@ -30,7 +30,7 @@ werden keine erfundenen Modell- oder Komponenten-IDs vorausgesetzt. MissionBay 4
 Die fest definierte Agentenidentität ist `agentarena.opponent`. Sie ist der
 Schlüssel im bestehenden Agentenkonfigurationsdienst. Die JSON-Datei wird
 **nicht** als paralleler Datensatz importiert. Die effektive Konfiguration
-kommt aus `IAgentConfigurationService::getAgent('agentarena.opponent')`.
+kommt aus `IAgentConfigurationService::getAgent('agentarena.opponent')`. Die Definition erbt die Standardverfügbarkeit (`true`) aus `AbstractFixedSettingsDefinition`. Die bestehende BASE3-Projektkomposition kann sie über den Namen `nexusagentdefinition` im Container-Parameter `fixedSettingsDefinitionOverrides` ausschließen. Verfügbarkeit ist unabhängig vom gespeicherten `enabled`-Wert; bei Ausschluss werden die Einstellungen nicht gelöscht oder umgeschrieben.
 
 ## 2. System-Prompt, Rolle und Strategie
 
